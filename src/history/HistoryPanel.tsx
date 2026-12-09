@@ -90,18 +90,25 @@ export default function HistoryPanel(props: HistoryPanelProps) {
       )}
       {isEmpty && <p>No calculations yet</p>}
       {items.length > 0 && (
-        <ul className="space-y-2">
-          {items.map((item) => (
-            <HistoryItem
-              key={item.id}
-              item={item}
-              isBusy={isBusy}
-              onUseResult={props.onUseResult}
-              onEditExpression={props.onEditExpression}
-              onDelete={props.onDelete}
-            />
-          ))}
-        </ul>
+        <div
+          role="region"
+          aria-label="History list"
+          tabIndex={0}
+          className="max-h-96 overflow-y-auto pr-1 focus-visible:outline-2 focus-visible:outline-blue-600"
+        >
+          <ul className="space-y-2">
+            {items.map((item) => (
+              <HistoryItem
+                key={item.id}
+                item={item}
+                isBusy={isBusy}
+                onUseResult={props.onUseResult}
+                onEditExpression={props.onEditExpression}
+                onDelete={props.onDelete}
+              />
+            ))}
+          </ul>
+        </div>
       )}
       {hasMore && (
         <button

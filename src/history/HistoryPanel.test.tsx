@@ -148,4 +148,13 @@ describe('HistoryPanel', () => {
       screen.getByText(/<img src=x onerror=alert\(1\)>/),
     ).toBeInTheDocument();
   });
+
+  it('keeps a long history inside a scrollable, keyboard-focusable area', () => {
+    renderPanel();
+    const area = screen.getByRole('region', { name: 'History list' });
+    expect(area).toHaveClass('overflow-y-auto');
+    expect(area).toHaveClass('max-h-96');
+    expect(area).toHaveAttribute('tabindex', '0');
+    expect(within(area).getAllByRole('listitem')).toHaveLength(2);
+  });
 });
